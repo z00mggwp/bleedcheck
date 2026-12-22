@@ -4,7 +4,7 @@ import traceback
 
 from krita import Extension, InfoObject, Krita
 from PyQt5.QtCore import QTimer
-from PyQt5.QtWidgets import QApplication, QDialog, QPushButton
+from PyQt5.QtWidgets import QApplication, QDialog
 
 OUT = os.environ.get("BLEEDCHECK_OUT", "/tmp")
 
@@ -59,7 +59,7 @@ class Autoplay(Extension):
         from bleedcheck import checks, plugin
         for f in checks.check(plugin.picture_of(self.doc), self.window.page(), 3):
             say(f"{'repair' if f.serious else 'look'} | {f.title}")
-        next(b for b in self.window.findChildren(QPushButton) if b.text().startswith("Show")).click()
+        self.window.lines.click()
         say(f"cut at {self.doc.verticalGuides()} {self.doc.horizontalGuides()}")
         QTimer.singleShot(1500, self.safely(self.better))
 
