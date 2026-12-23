@@ -128,3 +128,13 @@ def test_texts():
 def test_cut_lines():
     assert checks.cut_lines(picture(1110, 1540, None), A6, 3) == ([30, 1080], [30, 1510])
     assert checks.cut_lines(picture(1110, 1540, None), A6, 0) == ([], [])
+
+
+def test_square_business_card_trim_size_and_bleed():
+    size = ("Business card, square", 65, 65)
+    assert size in checks.SIZES
+    trim = size[1:]
+    correct = picture(px(71), px(71), lambda x, y: GREY)
+    no_bleed = picture(px(65), px(65), lambda x, y: GREY)
+    assert not checks.check(correct, trim, 3)
+    assert [finding.kind for finding in checks.check(no_bleed, trim, 3)] == ["bleed"]
