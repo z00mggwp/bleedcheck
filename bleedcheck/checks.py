@@ -13,6 +13,7 @@ SIZES = [
     ("US Letter", 215.9, 279.4), ("US comic book", 168.3, 260.4), ("Manga, B6", 128, 182),
     ("Business card, EU", 85, 55), ("Business card, US", 88.9, 50.8), ("Sticker, 5 cm", 50, 50),
     ("Poster, 50 x 70 cm", 500, 700),
+    ("Business card, square", 65, 65),
 ]
 
 Finding = namedtuple("Finding", "kind serious title advice")
