@@ -1,3 +1,5 @@
+> **Note:** This project is no longer actively developed. The code and releases stay available.
+
 # Bleed Check
 
 **Is this picture ready for the printer?** A Krita plugin that finds what a print shop would send back, before you pay for 100 postcards with a white line at the edge.
